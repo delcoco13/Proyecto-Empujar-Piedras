@@ -35,7 +35,7 @@ public class GUI {
      * @param simbolo el simbolo de la casillla
      */
     public static void mostrarCasilla(String simbolo) {
-        System.out.println("[" + simbolo + "]");
+        System.out.print("[" + simbolo + "]");
     }
 
     /**

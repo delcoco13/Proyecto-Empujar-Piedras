@@ -6,26 +6,26 @@ import edu.masanz.da.ut4.modelo.Nivel;
 public class Util {
 
     public static Nivel generarNivel(int n) {
+        if (n < 0 || n >= getTotalNiveles()){return null;}
+
         Nivel nivel = null;
         int idxDesde = 0;
         int idxHasta = Const.NIVELES.length();
         String txtBloque = "";
-        if (n == 1){
-            idxHasta = Const.NIVELES.indexOf("---");
-            txtBloque = Const.NIVELES.substring(idxDesde, idxHasta);
-            System.out.println(txtBloque);
-            String titulo = txtBloque.substring(txtBloque.indexOf('\n'));
-            String txtNivel = txtBloque.substring(txtBloque.indexOf('\n')+1, txtBloque.length());
-            nivel = new Nivel(titulo, txtNivel, n);
-        }else {
-           idxDesde = Const.NIVELES.indexOf("---");
-           idxHasta = Const.NIVELES.indexOf("---", idxDesde + 3);
-
-
-           if (idxHasta == -1){
-               idxHasta = Const.NIVELES.length();
-           }
+        for (int i = 0; i < n; i++) {
+            idxDesde = Const.NIVELES.indexOf("---", idxDesde) + 4;
         }
+
+        idxHasta = Const.NIVELES.indexOf("---", idxDesde);
+        if (idxHasta == -1){
+            idxHasta = Const.NIVELES.length();
+        }
+
+        txtBloque = Const.NIVELES.substring(idxDesde, idxHasta);
+
+        String titulo = txtBloque.substring(0, txtBloque.indexOf('\n'));
+        String txtNivel = txtBloque.substring(txtBloque.indexOf('\n')+1, txtBloque.length());
+        nivel = new Nivel(titulo, txtNivel, n);
         return nivel;
     }
 
